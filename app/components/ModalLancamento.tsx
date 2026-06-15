@@ -87,6 +87,18 @@ export default function ModalLancamento({ onClose, onSave, initial }: Props) {
       .then((d: { nome: string }[]) => setBancoOpcoes(d.map(c => c.nome)));
   }, []);
 
+  // Quando planoLista carrega, preenche tipo/categoria/subcategoria se estiverem vazios
+  useEffect(() => {
+    if (!planoLista.length) return;
+    setForm(f => {
+      if (!f.planoConta) return f;
+      if (f.tipo && f.categoria && f.subcategoria) return f;
+      const p = planoLista.find(x => x.nome === f.planoConta);
+      if (!p) return f;
+      return { ...f, tipo: p.tipo, categoria: p.categoria, subcategoria: p.subcategoria };
+    });
+  }, [planoLista]);
+
   // ── Form helpers ──
   function setField(key: keyof Lancamento, value: string) {
     setForm(f => ({ ...f, [key]: value }));

@@ -5375,7 +5375,8 @@
       "valorParcela": "10000",
       "banco": "",
       "obsPgto": "",
-      "createdAt": "2026-06-15T13:14:56.164Z"
+      "createdAt": "2026-06-15T13:14:56.164Z",
+      "numParcelas": 1
     },
     {
       "id": "25a80b2a-3278-4167-b3c2-f1691d3f5a7d",

@@ -280,6 +280,9 @@ export default function HomePage() {
     { label: 'Banco',          render: l => l.banco || '—',               getValue: l => l.banco || '',                editKey: 'banco',             editType: 'banco' },
   ];
 
+  const HIDDEN_COLS = new Set(['Descrição', 'Banco']);
+  const visibleCols = cols.filter(c => !HIDDEN_COLS.has(c.label));
+
   const filtered = lancamentos.filter(l => {
     if (search) {
       const hay = [l.cliente, l.descricao, l.banco, l.planoConta, l.centroCusto, l.observacao, l.obsPgto];
@@ -347,7 +350,7 @@ export default function HomePage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-[#00193c] text-white text-xs uppercase tracking-wider">
-                  {cols.map(c => {
+                  {visibleCols.map(c => {
                     const isActive = !!(columnFilters[c.label]?.length);
                     const uniqueVals = [...new Set(lancamentos.map(l => c.getValue(l)))].sort();
                     return (
@@ -379,7 +382,7 @@ export default function HomePage() {
               <tbody>
                 {paginados.length === 0 ? (
                   <tr>
-                    <td colSpan={cols.length + 1} className="px-4 py-12 text-center text-gray-400">
+                    <td colSpan={visibleCols.length + 1} className="px-4 py-12 text-center text-gray-400">
                       Nenhum resultado encontrado.
                     </td>
                   </tr>
@@ -392,7 +395,7 @@ export default function HomePage() {
                         : i % 2 === 0 ? 'bg-white hover:bg-[#eceef5]' : 'bg-gray-50 hover:bg-[#eceef5]'
                     }`}
                   >
-                    {cols.map(c => {
+                    {visibleCols.map(c => {
                       const isActive = editingCell?.id === l.id && editingCell.key === c.editKey && !!c.editKey;
                       return (
                         <td

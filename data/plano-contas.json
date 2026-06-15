@@ -1,88 +1,502 @@
 {
   "planoContas": [
-    { "nome": "ÁGUA", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "ALIMENTAÇÃO COPA E COZINHA", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "AMPLIAÇÕES E MELHORIAS DE IMÓVEIS", "tipo": "DESPESAS", "categoria": "DESPESA NÃO OPERACIONAL", "subcategoria": "DESPESA VARIÁVEL" },
-    { "nome": "AQUISIÇÃO DE EQUIPAMENTOS", "tipo": "DESPESAS", "categoria": "DESPESA NÃO OPERACIONAL", "subcategoria": "INVESTIMENTO" },
-    { "nome": "ARRENDAMENTO / ALUGUEL", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "ASSINATURAS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "ASSITÊNCIA TÉCNICA", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "BRINDES", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "CARTÓRIOS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "COMBUSTÍVEL", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "COMISSÃO DE VENDA DE IMÓVEIS", "tipo": "DESPESAS", "categoria": "DESPESA NÃO OPERACIONAL", "subcategoria": "DESPESA VARIÁVEL" },
-    { "nome": "COMPRA DE IMÓVEIS", "tipo": "DESPESAS", "categoria": "DESPESA NÃO OPERACIONAL", "subcategoria": "INVESTIMENTO" },
-    { "nome": "COMPRA DE USINAS", "tipo": "DESPESAS", "categoria": "DESPESA NÃO OPERACIONAL", "subcategoria": "INVESTIMENTO" },
-    { "nome": "COMPRA DE VEÍCULOS", "tipo": "DESPESAS", "categoria": "DESPESA NÃO OPERACIONAL", "subcategoria": "INVESTIMENTO" },
-    { "nome": "CONDOMINIO", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "CONSÓRCIOS", "tipo": "DESPESAS", "categoria": "DESPESA NÃO OPERACIONAL", "subcategoria": "INVESTIMENTO" },
-    { "nome": "CONSULTORIA E ASSESSORIA", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "CONTABILIDADE", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "CURSOS / TREINAMENTOS / EDUCAÇÃO", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "DÉCIMO 3º", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "FOLHA DE PGTO" },
-    { "nome": "DESCONTOS CONCEDIDOS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "TARIFAS E JUROS BANCÁRIOS" },
-    { "nome": "DESCONTOS RECEBIDOS", "tipo": "RECEITAS", "categoria": "RECEITAS OPERACIONAIS", "subcategoria": "RECEITAS MENSAIS" },
-    { "nome": "DESPESA APARTAMENTO BALNEÁRIO", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "DESPESA COM FAMILIAR", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "SÓCIOS" },
-    { "nome": "DESPESA DE ALUGUEL", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "DESPESA DE CONDOMÍNIO", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "DESPESAS COM LEILÕES", "tipo": "DESPESAS", "categoria": "DESPESA NÃO OPERACIONAL", "subcategoria": "DESPESA VARIÁVEL" },
-    { "nome": "DESPESAS COM SAÚDE", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "DESPESAS DE VIAGEM", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "DESPESAS JUDICIAIS/PROTESTOS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "DEVOLUÇÃO DE EMPRÉSTIMOS", "tipo": "DESPESAS", "categoria": "DESPESA NÃO OPERACIONAL", "subcategoria": "DESPESA VARIÁVEL" },
-    { "nome": "DIVIDENDOS", "tipo": "RECEITAS", "categoria": "RECEITAS OPERACIONAIS", "subcategoria": "RECEITAS MENSAIS" },
-    { "nome": "ENERGIA ELÉTRICA", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "FÉRIAS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "FOLHA DE PGTO" },
-    { "nome": "FESTIVAS / CONFRATERNIZAÇÕES INTERNAS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "FGTS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "FOLHA DE PGTO" },
-    { "nome": "FINANCIAMENTO BANCOS", "tipo": "DESPESAS", "categoria": "DESPESA NÃO OPERACIONAL", "subcategoria": "INVESTIMENTO" },
-    { "nome": "FINANCIAMENTO CARROS", "tipo": "DESPESAS", "categoria": "DESPESA NÃO OPERACIONAL", "subcategoria": "INVESTIMENTO" },
-    { "nome": "IMPOSTO DE RENDA GANHO DE CAPITAL", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "IMPOSTOS TOTAIS" },
-    { "nome": "IMPOSTO DE RENDA PF", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "IMPOSTOS TOTAIS" },
-    { "nome": "IMPOSTOS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "IMPOSTOS TOTAIS" },
-    { "nome": "INSS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "FOLHA DE PGTO" },
-    { "nome": "INTERNET TELEFONE", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "IPTU", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "IPVA", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "JUROS BANCARIOS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "TARIFAS E JUROS BANCÁRIOS" },
-    { "nome": "JUROS PAGOS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "JUROS RECEBIDOS", "tipo": "RECEITAS", "categoria": "RECEITAS OPERACIONAIS", "subcategoria": "RECEITAS MENSAIS" },
-    { "nome": "MANUT. DE MÁQUINAS E EQUIPAMENTOS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "MANUT. E DESPESAS COM VEICULOS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "MANUTENÇÃO DE IMÓVEIS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "MANUTENCAO SISTEMA INFORMATICA", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "MATERIAL DE EXPEDIENTE", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "MATERIAL DE LIMPEZA/COPA E COZ.", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "MEDICAMENTOS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "MEDICINA DO TRABALHO", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "FOLHA DE PGTO" },
-    { "nome": "MULTAS", "tipo": "DESPESAS", "categoria": "DESPESA NÃO OPERACIONAL", "subcategoria": "DESPESA VARIÁVEL" },
-    { "nome": "NADA", "tipo": "", "categoria": "", "subcategoria": "" },
-    { "nome": "OBRAS", "tipo": "DESPESAS", "categoria": "DESPESA NÃO OPERACIONAL", "subcategoria": "INVESTIMENTO" },
-    { "nome": "ONIBUS, TAXI, SELOS E CORREIO", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "OUTRAS DESPESAS DE PESSOAL", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "FOLHA DE PGTO" },
-    { "nome": "OUTROS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "PAGAMENTO DE COMISSÃO", "tipo": "DESPESAS", "categoria": "DESPESA NÃO OPERACIONAL", "subcategoria": "DESPESA VARIÁVEL" },
-    { "nome": "PAGAMENTO DE JUROS DE EMPRESTIMO", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "TARIFAS E JUROS BANCÁRIOS" },
-    { "nome": "PARCELA FIXA", "tipo": "NÃO SENSIBILIZ.", "categoria": "NÃO SENSIBILIZA", "subcategoria": "CONTAS QUE NÃO SENSIBILIZAM" },
-    { "nome": "PROLABORE", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "RECEBIMENTO DE EMPRÉSTIMOS", "tipo": "RECEITAS", "categoria": "RECEITAS NÃO OPERACIONAIS", "subcategoria": "EMPRÉSTIMOS RECEBIDOS" },
-    { "nome": "RECEITA COM COMISSÃO DE VENDA DE IMÓVEIS", "tipo": "RECEITAS", "categoria": "RECEITAS OPERACIONAIS", "subcategoria": "RECEITAS MENSAIS" },
-    { "nome": "RECEITA ENERGIA SOLAR T.D.A", "tipo": "RECEITAS", "categoria": "RECEITAS OPERACIONAIS", "subcategoria": "RECEITAS MENSAIS" },
-    { "nome": "RECEITA LÍQUIDA DE ENERGIA SOLAR", "tipo": "RECEITAS", "categoria": "RECEITAS OPERACIONAIS", "subcategoria": "RECEITAS MENSAIS" },
-    { "nome": "RECEITAS DE ALUGUÉIS COMERCIAIS", "tipo": "RECEITAS", "categoria": "RECEITAS OPERACIONAIS", "subcategoria": "RECEITAS MENSAIS" },
-    { "nome": "RECEITAS DE ALUGUÉIS INDUSTRIAIS", "tipo": "RECEITAS", "categoria": "RECEITAS OPERACIONAIS", "subcategoria": "RECEITAS MENSAIS" },
-    { "nome": "RECEITAS DE ALUGUÉIS RESIDENCIAIS", "tipo": "RECEITAS", "categoria": "RECEITAS OPERACIONAIS", "subcategoria": "RECEITAS MENSAIS" },
-    { "nome": "RECEITAS DE ARRENDAMENTO", "tipo": "RECEITAS", "categoria": "RECEITAS OPERACIONAIS", "subcategoria": "RECEITAS MENSAIS" },
-    { "nome": "RENDIMENTO DE INVESTIMENTOS", "tipo": "RECEITAS", "categoria": "RECEITAS OPERACIONAIS", "subcategoria": "RECEITAS MENSAIS" },
-    { "nome": "RETIRADA DE SÓCIOS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "SÓCIOS" },
-    { "nome": "SALÁRIO", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "FOLHA DE PGTO" },
-    { "nome": "SEGURANÇA", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "SEGUROS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "SERVIÇO TERCERIZADO", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "TARIFAS DVS/BANCARIAS", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "TARIFAS E JUROS BANCÁRIOS" },
-    { "nome": "TAXAS DE SINDICATOS/ASSOCIAÇÕES", "tipo": "DESPESAS", "categoria": "DESPESA OPERACIONAL", "subcategoria": "DESPESAS FIXAS" },
-    { "nome": "VENDA DE IMÓVEIS PRÓPRIOS", "tipo": "RECEITAS", "categoria": "RECEITAS OPERACIONAIS", "subcategoria": "RECEITAS MENSAIS" },
-    { "nome": "VENDA DE VEÍCULOS", "tipo": "RECEITAS", "categoria": "RECEITAS OPERACIONAIS", "subcategoria": "RECEITAS MENSAIS" }
+    {
+      "nome": "ÁGUA",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "ALIMENTAÇÃO COPA E COZINHA",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "AMPLIAÇÕES E MELHORIAS DE IMÓVEIS",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO NÃO OPERACIONAL",
+      "subcategoria": "DESPESA VARIÁVEL"
+    },
+    {
+      "nome": "AQUISIÇÃO DE EQUIPAMENTOS",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO NÃO OPERACIONAL",
+      "subcategoria": "INVESTIMENTO"
+    },
+    {
+      "nome": "ARRENDAMENTO / ALUGUEL",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "ASSINATURAS",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "ASSITÊNCIA TÉCNICA",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "BRINDES",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "CARTÓRIOS",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "COMBUSTÍVEL",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "COMISSÃO DE VENDA DE IMÓVEIS",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO NÃO OPERACIONAL",
+      "subcategoria": "DESPESA VARIÁVEL"
+    },
+    {
+      "nome": "COMPRA DE IMÓVEIS",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO NÃO OPERACIONAL",
+      "subcategoria": "INVESTIMENTO"
+    },
+    {
+      "nome": "COMPRA DE USINAS",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO NÃO OPERACIONAL",
+      "subcategoria": "INVESTIMENTO"
+    },
+    {
+      "nome": "COMPRA DE VEÍCULOS",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO NÃO OPERACIONAL",
+      "subcategoria": "INVESTIMENTO"
+    },
+    {
+      "nome": "CONDOMINIO",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "CONSÓRCIOS",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO NÃO OPERACIONAL",
+      "subcategoria": "INVESTIMENTO"
+    },
+    {
+      "nome": "CONSULTORIA E ASSESSORIA",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "CONTABILIDADE",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "CURSOS / TREINAMENTOS / EDUCAÇÃO",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "DÉCIMO 3º",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "FOLHA DE PGTO"
+    },
+    {
+      "nome": "DESCONTOS CONCEDIDOS",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "RESULTADO FINANCEIRO"
+    },
+    {
+      "nome": "DESCONTOS RECEBIDOS",
+      "tipo": "RECEITAS",
+      "categoria": "RECEITAS OPERACIONAIS",
+      "subcategoria": "RECEITAS MENSAIS"
+    },
+    {
+      "nome": "DESPESA APARTAMENTO BALNEÁRIO",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "DESPESA COM FAMILIAR",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "SÓCIOS"
+    },
+    {
+      "nome": "DESPESA DE ALUGUEL",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "DESPESA DE CONDOMÍNIO",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "DESPESAS COM LEILÕES",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO NÃO OPERACIONAL",
+      "subcategoria": "DESPESA VARIÁVEL"
+    },
+    {
+      "nome": "DESPESAS COM SAÚDE",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "DESPESAS DE VIAGEM",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "DESPESAS JUDICIAIS/PROTESTOS",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "DEVOLUÇÃO DE EMPRÉSTIMOS",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO NÃO OPERACIONAL",
+      "subcategoria": "DESPESA VARIÁVEL"
+    },
+    {
+      "nome": "DIVIDENDOS",
+      "tipo": "RECEITAS",
+      "categoria": "RECEITAS OPERACIONAIS",
+      "subcategoria": "RECEITAS MENSAIS"
+    },
+    {
+      "nome": "ENERGIA ELÉTRICA",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "FÉRIAS",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "FOLHA DE PGTO"
+    },
+    {
+      "nome": "FESTIVAS / CONFRATERNIZAÇÕES INTERNAS",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "FGTS",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "FOLHA DE PGTO"
+    },
+    {
+      "nome": "FINANCIAMENTO BANCOS",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO NÃO OPERACIONAL",
+      "subcategoria": "INVESTIMENTO"
+    },
+    {
+      "nome": "FINANCIAMENTO CARROS",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO NÃO OPERACIONAL",
+      "subcategoria": "INVESTIMENTO"
+    },
+    {
+      "nome": "IMPOSTO DE RENDA GANHO DE CAPITAL",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "IMPOSTOS TOTAIS"
+    },
+    {
+      "nome": "IMPOSTO DE RENDA PF",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "IMPOSTOS TOTAIS"
+    },
+    {
+      "nome": "IMPOSTOS",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "IMPOSTOS TOTAIS"
+    },
+    {
+      "nome": "INSS",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "FOLHA DE PGTO"
+    },
+    {
+      "nome": "INTERNET TELEFONE",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "IPTU",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "IPVA",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "JUROS BANCARIOS",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO FINANCEIRO",
+      "subcategoria": "TARIFAS E JUROS BANCÁRIOS"
+    },
+    {
+      "nome": "JUROS PAGOS",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO FINANCEIRO",
+      "subcategoria": "TARIFAS E JUROS BANCÁRIOS"
+    },
+    {
+      "nome": "JUROS RECEBIDOS",
+      "tipo": "RECEITAS",
+      "categoria": "RESULTADO FINANCEIRO",
+      "subcategoria": "TARIFAS E JUROS BANCÁRIOS"
+    },
+    {
+      "nome": "MANUT. DE MÁQUINAS E EQUIPAMENTOS",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "MANUT. E DESPESAS COM VEICULOS",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "MANUTENÇÃO DE IMÓVEIS",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "MANUTENCAO SISTEMA INFORMATICA",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "MATERIAL DE EXPEDIENTE",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "MATERIAL DE LIMPEZA/COPA E COZ.",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "MEDICAMENTOS",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "MEDICINA DO TRABALHO",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "FOLHA DE PGTO"
+    },
+    {
+      "nome": "MULTAS",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO NÃO OPERACIONAL",
+      "subcategoria": "DESPESA VARIÁVEL"
+    },
+    {
+      "nome": "OBRAS",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO NÃO OPERACIONAL",
+      "subcategoria": "INVESTIMENTO"
+    },
+    {
+      "nome": "ONIBUS, TAXI, SELOS E CORREIO",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "OUTRAS DESPESAS DE PESSOAL",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "FOLHA DE PGTO"
+    },
+    {
+      "nome": "OUTROS",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "PAGAMENTO DE COMISSÃO",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO NÃO OPERACIONAL",
+      "subcategoria": "DESPESA VARIÁVEL"
+    },
+    {
+      "nome": "PAGAMENTO DE JUROS DE EMPRESTIMO",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO FINANCEIRO",
+      "subcategoria": "TARIFAS E JUROS BANCÁRIOS"
+    },
+    {
+      "nome": "PARCELA FIXA",
+      "tipo": "NÃO SENSIBILIZ.",
+      "categoria": "NÃO SENSIBILIZA",
+      "subcategoria": "CONTAS QUE NÃO SENSIBILIZAM"
+    },
+    {
+      "nome": "PROLABORE",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "RECEBIMENTO DE EMPRÉSTIMOS",
+      "tipo": "RECEITAS",
+      "categoria": "RESULTADO NÃO OPERACIONAL",
+      "subcategoria": "EMPRÉSTIMOS RECEBIDOS"
+    },
+    {
+      "nome": "RECEITA COM COMISSÃO DE VENDA DE IMÓVEIS",
+      "tipo": "RECEITAS",
+      "categoria": "RECEITA OPERACIONAL",
+      "subcategoria": "RECEITAS MENSAIS"
+    },
+    {
+      "nome": "RECEITA ENERGIA SOLAR T.D.A",
+      "tipo": "RECEITAS",
+      "categoria": "RECEITA OPERACIONAL",
+      "subcategoria": "RECEITAS MENSAIS"
+    },
+    {
+      "nome": "RECEITA LÍQUIDA DE ENERGIA SOLAR",
+      "tipo": "RECEITAS",
+      "categoria": "RECEITA OPERACIONAL",
+      "subcategoria": "RECEITAS MENSAIS"
+    },
+    {
+      "nome": "RECEITAS DE ALUGUÉIS COMERCIAIS",
+      "tipo": "RECEITAS",
+      "categoria": "RECEITA OPERACIONAL",
+      "subcategoria": "RECEITAS MENSAIS"
+    },
+    {
+      "nome": "RECEITAS DE ALUGUÉIS INDUSTRIAIS",
+      "tipo": "RECEITAS",
+      "categoria": "RECEITA OPERACIONAL",
+      "subcategoria": "RECEITAS MENSAIS"
+    },
+    {
+      "nome": "RECEITAS DE ALUGUÉIS RESIDENCIAIS",
+      "tipo": "RECEITAS",
+      "categoria": "RECEITA OPERACIONAL",
+      "subcategoria": "RECEITAS MENSAIS"
+    },
+    {
+      "nome": "RECEITAS DE ARRENDAMENTO",
+      "tipo": "RECEITAS",
+      "categoria": "RECEITA OPERACIONAL",
+      "subcategoria": "RECEITAS MENSAIS"
+    },
+    {
+      "nome": "RENDIMENTO DE INVESTIMENTOS",
+      "tipo": "RECEITAS",
+      "categoria": "RECEITA OPERACIONAL",
+      "subcategoria": "RECEITAS MENSAIS"
+    },
+    {
+      "nome": "RETIRADA DE SÓCIOS",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "SÓCIOS"
+    },
+    {
+      "nome": "SALÁRIO",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "FOLHA DE PGTO"
+    },
+    {
+      "nome": "SEGURANÇA",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "SEGUROS",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "SERVIÇO TERCERIZADO",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "TARIFAS DVS/BANCARIAS",
+      "tipo": "DESPESAS",
+      "categoria": "RESULTADO FINANCEIRO",
+      "subcategoria": "TARIFAS E JUROS BANCÁRIOS"
+    },
+    {
+      "nome": "TAXAS DE SINDICATOS/ASSOCIAÇÕES",
+      "tipo": "DESPESAS",
+      "categoria": "DESPESA OPERACIONAL",
+      "subcategoria": "DESPESAS FIXAS"
+    },
+    {
+      "nome": "VENDA DE IMÓVEIS PRÓPRIOS",
+      "tipo": "RECEITAS",
+      "categoria": "RECEITA OPERACIONAL",
+      "subcategoria": "RECEITAS MENSAIS"
+    },
+    {
+      "nome": "VENDA DE VEÍCULOS",
+      "tipo": "RECEITAS",
+      "categoria": "RECEITA OPERACIONAL",
+      "subcategoria": "RECEITAS MENSAIS"
+    }
   ]
 }

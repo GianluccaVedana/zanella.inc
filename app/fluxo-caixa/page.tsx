@@ -6,6 +6,9 @@ import { Lancamento } from '@/lib/data';
 
 const MONTHS = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 
+type PlanoConta = { nome: string; tipo: string; categoria: string; subcategoria: string };
+type PlanoMap = Record<string, PlanoConta>;
+
 function parseVal(val: string): number {
   if (!val) return 0;
   return parseFloat(val.replace(/[R$\s.]/g, '').replace(',', '.')) || 0;
@@ -15,9 +18,10 @@ function fmtBRL(n: number): string {
   return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
-function signedVal(l: Lancamento): number {
+function signedVal(l: Lancamento, planoMap: PlanoMap): number {
   const v = parseVal(l.valorParcela);
-  return l.tipo?.toUpperCase().includes('DESPESA') ? -v : v;
+  const tipo = l.tipo || planoMap[l.planoConta]?.tipo || '';
+  return tipo.toUpperCase().includes('DESPESA') ? -v : v;
 }
 
 type FlatRow = {
@@ -32,6 +36,7 @@ type FlatRow = {
 export default function FluxoCaixaPage() {
   const router = useRouter();
   const [lancamentos, setLancamentos] = useState<Lancamento[]>([]);
+  const [planoMap, setPlanoMap] = useState<PlanoMap>({});
   const [loading, setLoading] = useState(true);
   const [anoSel, setAnoSel] = useState('');
   const [centroSel, setCentroSel] = useState('');
@@ -45,6 +50,14 @@ export default function FluxoCaixaPage() {
   }, [router]);
 
   useEffect(() => { load(); }, [load]);
+
+  useEffect(() => {
+    fetch('/api/plano-contas').then(r => r.json()).then((d: PlanoConta[]) => {
+      const map: PlanoMap = {};
+      d.forEach(p => { if (p.nome) map[p.nome] = p; });
+      setPlanoMap(map);
+    });
+  }, []);
 
   // Only BAIXADO (has baixa date)
   const baixados = lancamentos.filter(l => !!l.baixa);
@@ -65,10 +78,10 @@ export default function FluxoCaixaPage() {
     return true;
   });
 
-  // Build pivot: subcategoria → categoria → planoConta → month[12]
+  // Build pivot: categoria → subcategoria → planoConta → month[12]
   const pivot = new Map<string, {
     values: number[];
-    cats: Map<string, {
+    subs: Map<string, {
       values: number[];
       planos: Map<string, number[]>;
     }>;
@@ -76,39 +89,50 @@ export default function FluxoCaixaPage() {
 
   for (const l of filtered) {
     const monthIdx = parseInt(l.baixa.slice(5, 7)) - 1;
-    const val = signedVal(l);
-    const subcat = l.subcategoria || '(Sem Subcategoria)';
-    const cat = l.categoria || '(Sem Categoria)';
+    const val = signedVal(l, planoMap);
+    const lookup = planoMap[l.planoConta];
+    const cat = l.categoria || lookup?.categoria || '(Sem Categoria)';
+    const subcat = l.subcategoria || lookup?.subcategoria || '(Sem Subcategoria)';
     const plano = l.planoConta || '(Sem Plano)';
 
-    if (!pivot.has(subcat)) pivot.set(subcat, { values: new Array(12).fill(0), cats: new Map() });
-    const sNode = pivot.get(subcat)!;
-    sNode.values[monthIdx] += val;
-
-    if (!sNode.cats.has(cat)) sNode.cats.set(cat, { values: new Array(12).fill(0), planos: new Map() });
-    const cNode = sNode.cats.get(cat)!;
+    if (!pivot.has(cat)) pivot.set(cat, { values: new Array(12).fill(0), subs: new Map() });
+    const cNode = pivot.get(cat)!;
     cNode.values[monthIdx] += val;
 
-    if (!cNode.planos.has(plano)) cNode.planos.set(plano, new Array(12).fill(0));
-    cNode.planos.get(plano)![monthIdx] += val;
+    if (!cNode.subs.has(subcat)) cNode.subs.set(subcat, { values: new Array(12).fill(0), planos: new Map() });
+    const sNode = cNode.subs.get(subcat)!;
+    sNode.values[monthIdx] += val;
+
+    if (!sNode.planos.has(plano)) sNode.planos.set(plano, new Array(12).fill(0));
+    sNode.planos.get(plano)![monthIdx] += val;
   }
+
+  const CAT_ORDER = ['RECEITA OPERACIONAL', 'DESPESA OPERACIONAL', 'RESULTADO FINANCEIRO', 'RESULTADO NÃO OPERACIONAL'];
+  const sortedPivot = [...pivot.entries()].sort(([a], [b]) => {
+    const ia = CAT_ORDER.indexOf(a);
+    const ib = CAT_ORDER.indexOf(b);
+    if (ia === -1 && ib === -1) return a.localeCompare(b);
+    if (ia === -1) return 1;
+    if (ib === -1) return -1;
+    return ia - ib;
+  });
 
   // Flatten pivot into rows
   const rows: FlatRow[] = [];
-  for (const [subcat, sData] of pivot) {
-    const sTotal = sData.values.reduce((a, b) => a + b, 0);
-    rows.push({ id: subcat, level: 0, label: subcat, values: sData.values, total: sTotal, hasChildren: true });
+  for (const [cat, cData] of sortedPivot) {
+    const cTotal = cData.values.reduce((a, b) => a + b, 0);
+    rows.push({ id: cat, level: 0, label: cat, values: cData.values, total: cTotal, hasChildren: true });
 
-    if (!collapsed.has(subcat)) {
-      for (const [cat, cData] of sData.cats) {
-        const catId = `${subcat}||${cat}`;
-        const cTotal = cData.values.reduce((a, b) => a + b, 0);
-        rows.push({ id: catId, level: 1, label: cat, values: cData.values, total: cTotal, hasChildren: true });
+    if (!collapsed.has(cat)) {
+      for (const [subcat, sData] of cData.subs) {
+        const subId = `${cat}||${subcat}`;
+        const sTotal = sData.values.reduce((a, b) => a + b, 0);
+        rows.push({ id: subId, level: 1, label: subcat, values: sData.values, total: sTotal, hasChildren: true });
 
-        if (!collapsed.has(catId)) {
-          for (const [plano, pVals] of cData.planos) {
+        if (!collapsed.has(subId)) {
+          for (const [plano, pVals] of sData.planos) {
             const pTotal = pVals.reduce((a, b) => a + b, 0);
-            rows.push({ id: `${catId}||${plano}`, level: 2, label: plano, values: pVals, total: pTotal, hasChildren: false });
+            rows.push({ id: `${subId}||${plano}`, level: 2, label: plano, values: pVals, total: pTotal, hasChildren: false });
           }
         }
       }
