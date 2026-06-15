@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
-import { getLancamentos, saveLancamentos, Lancamento } from '@/lib/data';
 import { randomUUID } from 'crypto';
+import pool from '@/lib/db';
 
 export async function GET() {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
 
-  return NextResponse.json(getLancamentos());
+  const [rows] = await pool.query('SELECT * FROM lancamentos ORDER BY createdAt DESC');
+  return NextResponse.json(rows);
 }
 
 export async function POST(req: NextRequest) {
@@ -15,30 +16,19 @@ export async function POST(req: NextRequest) {
   if (!session) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
 
   const body = await req.json();
-  const lancamentos = getLancamentos();
+  const id = randomUUID();
+  const createdAt = new Date().toISOString();
 
-  const novo: Lancamento = {
-    id: randomUUID(),
-    cliente: body.cliente || '',
-    emissao: body.emissao || '',
-    vencimento: body.vencimento || '',
-    parcela: body.parcela || '',
-    baixa: body.baixa || '',
-    descricao: body.descricao || '',
-    observacao: body.observacao || '',
-    planoConta: body.planoConta || '',
-    tipo: body.tipo || '',
-    categoria: body.categoria || '',
-    subcategoria: body.subcategoria || '',
-    centroCusto: body.centroCusto || '',
-    valorParcela: body.valorParcela || '',
-    banco: body.banco || '',
-    obsPgto: body.obsPgto || '',
-    createdAt: new Date().toISOString(),
-  };
+  await pool.query(
+    `INSERT INTO lancamentos
+      (id, cliente, emissao, vencimento, parcela, baixa, descricao, observacao,
+       planoConta, tipo, categoria, subcategoria, centroCusto, valorParcela, banco, obsPgto, createdAt)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+    [id, body.cliente||'', body.emissao||'', body.vencimento||'', body.parcela||'',
+     body.baixa||'', body.descricao||'', body.observacao||'', body.planoConta||'',
+     body.tipo||'', body.categoria||'', body.subcategoria||'', body.centroCusto||'',
+     body.valorParcela||'', body.banco||'', body.obsPgto||'', createdAt]
+  );
 
-  lancamentos.push(novo);
-  saveLancamentos(lancamentos);
-
-  return NextResponse.json(novo, { status: 201 });
+  return NextResponse.json({ id, ...body, createdAt }, { status: 201 });
 }

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import { getSession } from '@/lib/auth';
-import { getUsers, saveUsers } from '@/lib/data';
+import pool from '@/lib/db';
 
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getSession();
@@ -9,15 +9,13 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
 
   const { id } = await params;
   const { username, password } = await req.json();
-  const users = getUsers();
-  const idx = users.findIndex(u => u.id === id);
-  if (idx === -1) return NextResponse.json({ error: 'Não encontrado' }, { status: 404 });
 
-  if (username) users[idx].username = username;
-  if (password) users[idx].password = await bcrypt.hash(password, 10);
-  saveUsers(users);
-
-  return NextResponse.json({ id: users[idx].id, username: users[idx].username });
+  if (username) await pool.query('UPDATE users SET username=? WHERE id=?', [username, id]);
+  if (password) {
+    const hashed = await bcrypt.hash(password, 10);
+    await pool.query('UPDATE users SET password=? WHERE id=?', [hashed, id]);
+  }
+  return NextResponse.json({ success: true });
 }
 
 export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -25,10 +23,10 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
   if (!session) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
 
   const { id } = await params;
-  const users = getUsers();
-  if (users.length <= 1) {
+  const [rows] = await pool.query('SELECT COUNT(*) as cnt FROM users') as [{ cnt: number }[], unknown];
+  if (rows[0].cnt <= 1)
     return NextResponse.json({ error: 'Não é possível excluir o único usuário' }, { status: 400 });
-  }
-  saveUsers(users.filter(u => u.id !== id));
+
+  await pool.query('DELETE FROM users WHERE id=?', [id]);
   return NextResponse.json({ success: true });
 }

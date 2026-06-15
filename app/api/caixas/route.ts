@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
-import { getCaixas, saveCaixas, Caixa } from '@/lib/data';
 import { randomUUID } from 'crypto';
+import pool from '@/lib/db';
 
 export async function GET() {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
-  return NextResponse.json(getCaixas());
+
+  const [rows] = await pool.query('SELECT * FROM caixas ORDER BY nome');
+  return NextResponse.json(rows);
 }
 
 export async function POST(req: NextRequest) {
@@ -14,17 +16,13 @@ export async function POST(req: NextRequest) {
   if (!session) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
 
   const body = await req.json();
-  const caixas = getCaixas();
+  const id = randomUUID();
+  const createdAt = new Date().toISOString();
 
-  const nova: Caixa = {
-    id: randomUUID(),
-    nome: body.nome || '',
-    tipo: body.tipo || 'BANCO',
-    saldoInicial: parseFloat(body.saldoInicial) || 0,
-    createdAt: new Date().toISOString(),
-  };
+  await pool.query(
+    'INSERT INTO caixas (id, nome, tipo, saldoInicial, createdAt) VALUES (?,?,?,?,?)',
+    [id, body.nome||'', body.tipo||'BANCO', parseFloat(body.saldoInicial)||0, createdAt]
+  );
 
-  caixas.push(nova);
-  saveCaixas(caixas);
-  return NextResponse.json(nova, { status: 201 });
+  return NextResponse.json({ id, nome: body.nome, tipo: body.tipo, saldoInicial: body.saldoInicial, createdAt }, { status: 201 });
 }

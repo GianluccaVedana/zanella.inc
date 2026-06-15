@@ -1,13 +1,11 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
-import fs from 'fs';
-import path from 'path';
+import pool from '@/lib/db';
 
 export async function GET() {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
 
-  const file = path.join(process.cwd(), 'data', 'centro-custo.json');
-  const data = JSON.parse(fs.readFileSync(file, 'utf-8'));
-  return NextResponse.json(data.centroCusto);
+  const [rows] = await pool.query('SELECT nome FROM centro_custo ORDER BY nome') as [{ nome: string }[], unknown];
+  return NextResponse.json(rows.map(r => r.nome));
 }

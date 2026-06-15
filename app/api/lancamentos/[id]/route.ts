@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
-import { getLancamentos, saveLancamentos } from '@/lib/data';
+import pool from '@/lib/db';
 
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getSession();
@@ -8,14 +8,19 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
 
   const { id } = await params;
   const body = await req.json();
-  const lancamentos = getLancamentos();
-  const idx = lancamentos.findIndex(l => l.id === id);
-  if (idx === -1) return NextResponse.json({ error: 'Não encontrado' }, { status: 404 });
 
-  lancamentos[idx] = { ...lancamentos[idx], ...body };
-  saveLancamentos(lancamentos);
+  await pool.query(
+    `UPDATE lancamentos SET
+      cliente=?, emissao=?, vencimento=?, parcela=?, baixa=?, descricao=?, observacao=?,
+      planoConta=?, tipo=?, categoria=?, subcategoria=?, centroCusto=?, valorParcela=?, banco=?, obsPgto=?
+     WHERE id=?`,
+    [body.cliente||'', body.emissao||'', body.vencimento||'', body.parcela||'',
+     body.baixa||'', body.descricao||'', body.observacao||'', body.planoConta||'',
+     body.tipo||'', body.categoria||'', body.subcategoria||'', body.centroCusto||'',
+     body.valorParcela||'', body.banco||'', body.obsPgto||'', id]
+  );
 
-  return NextResponse.json(lancamentos[idx]);
+  return NextResponse.json({ id, ...body });
 }
 
 export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -23,9 +28,6 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
   if (!session) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
 
   const { id } = await params;
-  const lancamentos = getLancamentos();
-  const filtered = lancamentos.filter(l => l.id !== id);
-  saveLancamentos(filtered);
-
+  await pool.query('DELETE FROM lancamentos WHERE id=?', [id]);
   return NextResponse.json({ success: true });
 }
