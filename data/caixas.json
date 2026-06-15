@@ -1,0 +1,25 @@
+{
+  "caixas": [
+    {
+      "id": "4646c349-267f-475e-889a-b08f8c2b7a17",
+      "nome": "Unicredi",
+      "tipo": "BANCO",
+      "saldoInicial": 100,
+      "createdAt": "2026-06-09T13:12:52.655Z"
+    },
+    {
+      "id": "d4186097-a893-4b93-804d-a50c2658a61f",
+      "nome": "Sicredi",
+      "tipo": "BANCO",
+      "saldoInicial": 200,
+      "createdAt": "2026-06-09T13:13:10.874Z"
+    },
+    {
+      "id": "20f3b7ee-5c56-447e-94e8-a999461c4d5b",
+      "nome": "Caixa Fisico",
+      "tipo": "CAIXA",
+      "saldoInicial": 100,
+      "createdAt": "2026-06-09T13:13:21.499Z"
+    }
+  ]
+}
